@@ -1,0 +1,3579 @@
+/*=========================================================
+                FOR SAKSHI ❤️
+            Premium Birthday Website
+=========================================================*/
+
+/*=========================================================
+                    RESET
+=========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#0f0f18;
+
+    color:white;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    position:relative;
+}
+
+/*=========================================================
+                    ROOT VARIABLES
+=========================================================*/
+
+:root{
+
+    --pink:#ff5ea8;
+
+    --light-pink:#ff8ec7;
+
+    --dark-pink:#ff2d75;
+
+    --white:#ffffff;
+
+    --glass:rgba(255,255,255,.15);
+
+    --glass-border:rgba(255,255,255,.25);
+
+    --shadow:0 15px 40px rgba(0,0,0,.35);
+
+    --transition:.4s ease;
+
+}
+
+/*=========================================================
+                    UTILITY
+=========================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.fade-in{
+
+    animation:fadeIn .9s ease forwards;
+
+}
+
+section{
+
+    min-height:100vh;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/*=========================================================
+                ANIMATED BACKGROUND
+=========================================================*/
+
+#gradient-bg{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d8d,
+        #6b3eff,
+        #ff88b7,
+        #3a5cff
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientMove 18s ease infinite;
+
+    z-index:-10;
+
+}
+
+#stars,
+#sparkles,
+#petals,
+#hearts,
+#particles,
+#lightOverlay{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+
+
+#sparkles{
+
+    z-index:20;
+
+}
+
+#petals{
+
+    z-index:19;
+
+}
+
+#hearts{
+
+    z-index:18;
+
+}
+
+#particles{
+
+    z-index:17;
+
+}
+
+#lightOverlay{
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.08),
+        transparent 70%
+    );
+
+    mix-blend-mode:screen;
+
+}
+
+/*=========================================================
+                    CURSOR GLOW
+=========================================================*/
+
+#cursor-glow{
+
+    position:fixed;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.25),
+        transparent 70%
+    );
+
+    pointer-events:none;
+
+    transform:translate(-50%,-50%);
+
+    z-index:999;
+
+    transition:
+    left .05s linear,
+    top .05s linear;
+
+    filter:blur(20px);
+
+}
+
+/*=========================================================
+                    GLASS CARD
+=========================================================*/
+
+.glass-card{
+
+    width:min(90%,650px);
+
+    padding:45px;
+
+    border-radius:28px;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--glass-border);
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+}
+
+.glass-card h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin-bottom:15px;
+
+}
+
+.glass-card h2{
+
+    font-size:2rem;
+
+    margin-bottom:25px;
+
+    color:#ffe2f1;
+
+}
+
+.glass-card p{
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    margin-bottom:30px;
+
+}
+
+/*=========================================================
+                    BUTTONS
+=========================================================*/
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/*=========================================================
+                    ANIMATIONS
+=========================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes gradientMove{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+/*=========================================================
+                    MUSIC BUTTON
+=========================================================*/
+
+#musicBtn{
+
+    position:fixed;
+
+    top:25px;
+
+    right:25px;
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    border:2px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    font-size:1.6rem;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+    z-index:1000;
+
+    transition:.35s;
+
+}
+
+#musicBtn:hover{
+
+    transform:scale(1.12) rotate(10deg);
+
+    background:var(--pink);
+
+}
+
+#musicBtn.playing{
+
+    animation:musicPulse 1.2s infinite;
+
+}
+
+/*=========================================================
+                    LOADER
+=========================================================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:linear-gradient(135deg,#ff4f92,#6d49ff);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5000;
+
+    transition:.8s;
+
+}
+
+.loader-content{
+
+    text-align:center;
+
+}
+
+.loader-heart{
+
+    font-size:6rem;
+
+    animation:heartbeat 1s infinite;
+
+}
+
+.loader-content h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin:20px 0;
+
+}
+
+.loader-content p{
+
+    font-size:1.2rem;
+
+    opacity:.95;
+
+}
+
+/*=========================================================
+                    WELCOME
+=========================================================*/
+
+#welcome{
+
+    text-align:center;
+
+}
+
+#welcome h1{
+
+    color:white;
+
+}
+
+#welcome h2{
+
+    color:#ffe4f2;
+
+}
+
+#welcome p{
+
+    color:white;
+
+}
+
+#startBtn{
+
+    padding:16px 45px;
+
+    border-radius:50px;
+
+    background:linear-gradient(45deg,var(--pink),var(--dark-pink));
+
+    color:white;
+
+    font-size:1.1rem;
+
+    font-weight:600;
+
+    box-shadow:0 12px 30px rgba(255,94,168,.45);
+
+}
+
+#startBtn:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+    box-shadow:0 20px 40px rgba(255,94,168,.6);
+
+}
+
+/*=========================================================
+                PASSWORD SECTION
+=========================================================*/
+
+.password-card{
+
+    max-width:550px;
+
+}
+
+.password-card h2{
+
+    margin-bottom:18px;
+
+}
+
+.password-card p{
+
+    margin-bottom:20px;
+
+}
+
+#passwordInput{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    font-size:1rem;
+
+    margin-bottom:25px;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    transition:.35s;
+
+}
+
+#passwordInput::placeholder{
+
+    color:rgba(255,255,255,.7);
+
+}
+
+#passwordInput:focus{
+
+    border-color:var(--light-pink);
+
+    box-shadow:0 0 20px rgba(255,94,168,.5);
+
+}
+
+#passwordBtn{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:15px;
+
+    background:linear-gradient(45deg,var(--pink),var(--dark-pink));
+
+    color:white;
+
+    font-size:1.1rem;
+
+    font-weight:600;
+
+}
+
+#passwordBtn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 35px rgba(255,94,168,.5);
+
+}
+
+/*=========================================================
+                PASSWORD MESSAGE
+=========================================================*/
+
+#passwordMessage{
+
+    margin-top:18px;
+
+    min-height:28px;
+
+    font-weight:600;
+
+}
+
+.success{
+
+    color:#6dff9c;
+
+}
+
+.error{
+
+    color:#ffb3b3;
+
+}
+
+/*=========================================================
+                    SHAKE
+=========================================================*/
+
+.shake{
+
+    animation:shake .4s;
+
+}
+
+/*=========================================================
+                    KEYFRAMES
+=========================================================*/
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    25%{
+
+        transform:scale(1.18);
+
+    }
+
+    50%{
+
+        transform:scale(1);
+
+    }
+
+    75%{
+
+        transform:scale(1.18);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes musicPulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes shake{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    20%{
+
+        transform:translateX(-8px);
+
+    }
+
+    40%{
+
+        transform:translateX(8px);
+
+    }
+
+    60%{
+
+        transform:translateX(-8px);
+
+    }
+
+    80%{
+
+        transform:translateX(8px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+/*=========================================================
+                    GIFT SECTION
+=========================================================*/
+
+#giftSection{
+
+    text-align:center;
+
+}
+
+.gift-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.gift-container h2{
+
+    font-size:2.2rem;
+
+    margin-top:45px;
+
+    margin-bottom:15px;
+
+}
+
+.gift-container p{
+
+    font-size:1.1rem;
+
+    opacity:.9;
+
+}
+
+/*=========================================================
+                    GIFT BOX
+=========================================================*/
+
+.gift-box{
+
+    position:relative;
+
+    width:220px;
+
+    height:220px;
+
+    cursor:pointer;
+
+    transition:.6s;
+
+    animation:giftFloat 3s ease-in-out infinite;
+
+}
+
+.gift-box:hover{
+
+    transform:scale(1.06);
+
+}
+
+/*=========================================================
+                    GIFT BODY
+=========================================================*/
+
+.gift-body{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:220px;
+
+    height:150px;
+
+    border-radius:0 0 18px 18px;
+
+    background:linear-gradient(
+        135deg,
+        #ff4d94,
+        #ff77b7
+    );
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,.35),
+
+        inset 0 -8px 15px rgba(0,0,0,.15);
+
+}
+
+/*=========================================================
+                    GIFT LID
+=========================================================*/
+
+.gift-lid{
+
+    position:absolute;
+
+    top:0;
+
+    width:220px;
+
+    height:75px;
+
+    border-radius:15px;
+
+    background:linear-gradient(
+        135deg,
+        #ff6db2,
+        #ff9dca
+    );
+
+    transform-origin:bottom center;
+
+    transition:1s;
+
+    z-index:5;
+
+}
+
+/*=========================================================
+                    RIBBON
+=========================================================*/
+
+.gift-ribbon-v{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:28px;
+
+    height:220px;
+
+    background:white;
+
+    z-index:6;
+
+}
+
+.gift-ribbon-h{
+
+    position:absolute;
+
+    top:55px;
+
+    width:220px;
+
+    height:28px;
+
+    background:white;
+
+    z-index:6;
+
+}
+
+/*=========================================================
+                    GLOW
+=========================================================*/
+
+.gift-glow{
+
+    position:absolute;
+
+    inset:-25px;
+
+    border-radius:25px;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,255,255,.45),
+
+        transparent 70%
+
+    );
+
+    filter:blur(35px);
+
+    animation:giftGlow 2.5s infinite;
+
+    z-index:-1;
+
+}
+
+/*=========================================================
+                    SHADOW
+=========================================================*/
+
+.gift-shadow{
+
+    position:absolute;
+
+    bottom:-18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:170px;
+
+    height:28px;
+
+    background:rgba(0,0,0,.35);
+
+    border-radius:50%;
+
+    filter:blur(10px);
+
+}
+
+/*=========================================================
+                OPEN ANIMATION
+=========================================================*/
+
+.gift-box.open .gift-lid{
+
+    transform:
+
+        rotateX(140deg)
+
+        translateY(-70px);
+
+}
+
+.gift-box.open{
+
+    animation:none;
+
+}
+
+/*=========================================================
+                GIFT SPARKLES
+=========================================================*/
+
+.gift-spark{
+
+    position:absolute;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+        0 0 15px white,
+
+        0 0 25px #ff8ec7;
+
+    animation:sparkFly 1.5s forwards;
+
+}
+
+/*=========================================================
+                KEYFRAMES
+=========================================================*/
+
+@keyframes giftFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes giftGlow{
+
+    0%{
+
+        opacity:.4;
+
+        transform:scale(.9);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        opacity:.4;
+
+        transform:scale(.9);
+
+    }
+
+}
+
+@keyframes sparkFly{
+
+    from{
+
+        opacity:1;
+
+        transform:
+
+            translate(0,0)
+
+            scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+
+            translate(
+
+                calc((rand - .5) * 250px),
+
+                calc((rand - .5) * 250px)
+
+            )
+
+            scale(0);
+
+    }
+
+}
+/*=========================================================
+                    ENVELOPE SECTION
+=========================================================*/
+
+#envelopeSection{
+
+    text-align:center;
+
+}
+
+.envelope-wrapper{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.envelope-wrapper h2{
+
+    margin-top:40px;
+
+    font-size:2rem;
+
+}
+
+.envelope-wrapper p{
+
+    margin-top:15px;
+
+    opacity:.9;
+
+}
+
+.envelope{
+
+    position:relative;
+
+    width:280px;
+
+    height:180px;
+
+    cursor:pointer;
+
+    transition:.8s;
+
+}
+
+/*=========================================================
+                ENVELOPE BACK
+=========================================================*/
+
+.envelope-back{
+
+    position:absolute;
+
+    inset:0;
+
+    background:#ff6aa8;
+
+    border-radius:12px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+/*=========================================================
+                ENVELOPE FRONT
+=========================================================*/
+
+.envelope-front{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:90px;
+
+    background:#ff82ba;
+
+    clip-path:polygon(0 0,100% 0,50% 100%);
+
+    z-index:2;
+
+}
+
+/*=========================================================
+                ENVELOPE FLAP
+=========================================================*/
+
+.envelope-flap{
+
+    position:absolute;
+
+    top:0;
+
+    width:100%;
+
+    height:95px;
+
+    background:#ff91c3;
+
+    clip-path:polygon(0 0,100% 0,50% 100%);
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:3;
+
+}
+
+/*=========================================================
+                LETTER ICON
+=========================================================*/
+
+.letter-icon{
+
+    position:absolute;
+
+    left:50%;
+
+    top:55%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:3rem;
+
+    z-index:4;
+
+}
+
+.envelope.open .envelope-flap{
+
+    transform:rotateX(180deg);
+
+}
+
+/*=========================================================
+                LETTER
+=========================================================*/
+
+#letterSection{
+
+    padding:80px 20px;
+
+}
+
+.letter-card{
+
+    width:min(90%,750px);
+
+    background:rgba(255,255,255,.92);
+
+    backdrop-filter:blur(18px);
+
+    color:#333;
+
+    border-radius:20px;
+
+    padding:45px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+
+}
+
+.letter-card h1{
+
+    text-align:center;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:3.5rem;
+
+    color:var(--dark-pink);
+
+    margin-bottom:35px;
+
+}
+
+#typewriter{
+
+    min-height:280px;
+
+    line-height:2;
+
+    font-size:1.05rem;
+
+}
+
+#typewriter p{
+
+    margin-bottom:12px;
+
+}
+
+#nextGallery{
+
+    margin-top:40px;
+
+    padding:16px 40px;
+
+    border-radius:40px;
+
+    background:linear-gradient(45deg,var(--pink),var(--dark-pink));
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+/*=========================================================
+                GALLERY
+=========================================================*/
+
+#gallerySection{
+
+    padding:80px 30px;
+
+    text-align:center;
+
+}
+
+.gallery-title{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin-bottom:60px;
+
+}
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.gallery img{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+}
+
+.gallery img:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 25px 45px rgba(255,94,168,.5);
+
+}
+
+#nextTimeline{
+
+    margin-top:55px;
+
+    padding:18px 45px;
+
+    border-radius:50px;
+
+    background:linear-gradient(45deg,var(--pink),var(--dark-pink));
+
+    color:white;
+
+    font-size:1rem;
+
+}
+
+/*=========================================================
+                LIGHTBOX
+=========================================================*/
+
+#lightbox{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.92);
+
+    visibility:hidden;
+
+    opacity:0;
+
+    transition:.4s;
+
+    z-index:5000;
+
+}
+
+#lightbox.active{
+
+    visibility:visible;
+
+    opacity:1;
+
+}
+
+#lightbox img{
+
+    max-width:90%;
+
+    max-height:85%;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+
+}
+
+#closeLightbox{
+
+    position:absolute;
+
+    top:30px;
+
+    right:40px;
+
+    color:white;
+
+    font-size:3rem;
+
+    cursor:pointer;
+
+    user-select:none;
+
+}
+/*=========================================================
+                    TIMELINE SECTION
+=========================================================*/
+
+#timelineSection{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+}
+
+.timeline-title{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin-bottom:60px;
+
+}
+
+.timeline{
+
+    position:relative;
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    transform:translateX(-50%);
+
+    width:4px;
+
+    height:100%;
+
+    background:white;
+
+    opacity:.4;
+
+}
+
+.timeline-item{
+
+    position:relative;
+
+    width:45%;
+
+    padding:20px;
+
+    margin:40px 0;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:18px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+    font-size:1.1rem;
+
+}
+
+.timeline-item:nth-child(odd){
+
+    left:0;
+
+}
+
+.timeline-item:nth-child(even){
+
+    left:55%;
+
+}
+
+.timeline-item::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:28px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+.timeline-item:nth-child(odd)::after{
+
+    right:-39px;
+
+}
+
+.timeline-item:nth-child(even)::after{
+
+    left:-39px;
+
+}
+
+#finishBtn{
+
+    margin-top:60px;
+
+    padding:18px 45px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        45deg,
+        var(--pink),
+        var(--dark-pink)
+    );
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+/*=========================================================
+                FINAL SECTION
+=========================================================*/
+
+#finalSection{
+
+    text-align:center;
+
+}
+
+.final-card{
+
+    width:min(90%,760px);
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.16);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+.final-heart{
+
+    font-size:5rem;
+
+    margin-bottom:20px;
+
+}
+
+.final-card h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+.final-card h2{
+
+    font-size:2rem;
+
+    margin-bottom:30px;
+
+}
+
+.final-card p{
+
+    line-height:2;
+
+    font-size:1.15rem;
+
+    margin-bottom:40px;
+
+}
+
+#replayBtn{
+
+    padding:18px 50px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        45deg,
+        var(--pink),
+        var(--dark-pink)
+    );
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+/*=========================================================
+                    FIREWORKS
+=========================================================*/
+
+#fireworksCanvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:999;
+
+}
+
+#confettiContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:998;
+
+}
+
+/*=========================================================
+                FLOATING HEARTS
+=========================================================*/
+
+.heart{
+
+    position:fixed;
+
+    bottom:-40px;
+
+    font-size:28px;
+
+    animation:heartFloat linear forwards;
+
+    pointer-events:none;
+
+}
+
+/*=========================================================
+                FALLING PETALS
+=========================================================*/
+
+.petal{
+
+    position:fixed;
+
+    top:-30px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50% 0;
+
+    background:#ffc7dd;
+
+    transform:rotate(45deg);
+
+    animation:petalFall linear forwards;
+
+}
+
+/*=========================================================
+                SPARKLES
+=========================================================*/
+
+.sparkle{
+
+    position:fixed;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+        0 0 12px white,
+
+        0 0 25px #ff8ec7;
+
+    animation:sparkleAnim 1.2s forwards;
+
+}
+
+/*=========================================================
+                FINAL HEARTBEAT
+=========================================================*/
+
+.heartbeat{
+
+    animation:heartbeat 1s infinite;
+
+}
+/*=========================================================
+                FLOATING HEART ANIMATION
+=========================================================*/
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:translateY(0) scale(.8);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-120vh) scale(1.3);
+
+        opacity:0;
+
+    }
+
+}
+
+/*=========================================================
+                PETAL FALL
+=========================================================*/
+
+@keyframes petalFall{
+
+    0%{
+
+        transform:
+            translateY(0)
+            rotate(45deg);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(120vh)
+            rotate(765deg);
+
+    }
+
+}
+
+/*=========================================================
+                SPARKLE
+=========================================================*/
+
+@keyframes sparkleAnim{
+
+    0%{
+
+        transform:scale(0);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.5);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+/*=========================================================
+                BUTTON EFFECT
+=========================================================*/
+
+button{
+
+    transition:
+        transform .35s,
+        box-shadow .35s,
+        background .35s;
+
+}
+
+button:hover{
+
+    transform:
+
+        translateY(-5px)
+
+        scale(1.04);
+
+}
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+/*=========================================================
+                CUSTOM SCROLLBAR
+=========================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#141420;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        var(--pink),
+
+        var(--dark-pink)
+
+    );
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff2d75;
+
+}
+
+/*=========================================================
+                IMAGE SELECTION
+=========================================================*/
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/*=========================================================
+                TEXT SELECTION
+=========================================================*/
+
+::selection{
+
+    background:#ff5ea8;
+
+    color:white;
+
+}
+
+/*=========================================================
+                MOBILE
+=========================================================*/
+
+@media(max-width:768px){
+
+    .glass-card{
+
+        padding:30px;
+
+    }
+
+    .glass-card h1{
+
+        font-size:2.8rem;
+
+    }
+
+    .glass-card h2{
+
+        font-size:1.5rem;
+
+    }
+
+    .gift-box{
+
+        width:170px;
+
+        height:170px;
+
+    }
+
+    .gift-body{
+
+        width:170px;
+
+        height:120px;
+
+    }
+
+    .gift-lid{
+
+        width:170px;
+
+    }
+
+    .gift-ribbon-h{
+
+        width:170px;
+
+    }
+
+    .timeline::before{
+
+        left:15px;
+
+    }
+
+    .timeline-item{
+
+        width:calc(100% - 45px);
+
+        left:35px !important;
+
+        margin:30px 0;
+
+    }
+
+    .timeline-item::after{
+
+        left:-28px !important;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .gallery img{
+
+        height:240px;
+
+    }
+
+    .letter-card{
+
+        padding:30px;
+
+    }
+
+    .letter-card h1{
+
+        font-size:2.7rem;
+
+    }
+
+    .final-card{
+
+        padding:35px;
+
+    }
+
+    .final-card h1{
+
+        font-size:3rem;
+
+    }
+
+    .final-card h2{
+
+        font-size:1.5rem;
+
+    }
+
+    .loader-content h1{
+
+        font-size:3rem;
+
+    }
+
+}
+
+/*=========================================================
+                SMALL PHONES
+=========================================================*/
+
+@media(max-width:480px){
+
+    body{
+
+        font-size:14px;
+
+    }
+
+    .glass-card{
+
+        padding:22px;
+
+    }
+
+    .glass-card h1{
+
+        font-size:2.2rem;
+
+    }
+
+    .glass-card h2{
+
+        font-size:1.3rem;
+
+    }
+
+    #musicBtn{
+
+        width:50px;
+
+        height:50px;
+
+        font-size:1.2rem;
+
+    }
+
+    .gift-box{
+
+        transform:scale(.82);
+
+    }
+
+    .gallery-title,
+
+    .timeline-title{
+
+        font-size:2.6rem;
+
+    }
+
+    .final-card h1{
+
+        font-size:2.5rem;
+
+    }
+
+}
+
+/*=========================================================
+                LARGE SCREENS
+=========================================================*/
+
+@media(min-width:1400px){
+
+    body{
+
+        font-size:18px;
+
+    }
+
+    .glass-card{
+
+        max-width:750px;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:
+
+        repeat(4,1fr);
+
+    }
+
+}
+
+/*=========================================================
+                PERFORMANCE
+=========================================================*/
+
+.gift-box,
+.envelope,
+.gallery img,
+button,
+.timeline-item{
+
+    will-change:
+
+    transform;
+
+}
+/*==============================
+        NIGHT SKY
+==============================*/
+
+#night-sky{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+    pointer-events:none;
+}
+
+.moon{
+    position:absolute;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#fff8dc;
+    box-shadow:
+        0 0 25px #fff8dc,
+        0 0 60px #fff8dc,
+        0 0 120px rgba(255,248,220,.5);
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+
+}
+
+.shooting-star{
+
+    position:absolute;
+
+    width:120px;
+
+    height:2px;
+
+    background:linear-gradient(
+        to right,
+        white,
+        transparent
+    );
+
+    transform:rotate(-30deg);
+
+    animation:shoot 1.2s linear forwards;
+
+}
+
+@keyframes shoot{
+
+    from{
+        transform:
+            translate(0,0)
+            rotate(-30deg);
+        opacity:1;
+    }
+
+    to{
+        transform:
+            translate(-600px,400px)
+            rotate(-30deg);
+        opacity:0;
+    }
+
+}
+/*=========================================================
+                FLOATING BALLOONS
+=========================================================*/
+
+#balloons{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:5;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-180px;
+    width:60px;
+    height:80px;
+    border-radius:50% 50% 45% 45%;
+    opacity:.85;
+    animation:floatBalloon linear forwards;
+}
+
+.balloon::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-35px;
+    width:2px;
+    height:35px;
+    background:rgba(255,255,255,.6);
+    transform:translateX(-50%);
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    bottom:-8px;
+    left:50%;
+    width:10px;
+    height:10px;
+    background:inherit;
+    transform:translateX(-50%) rotate(45deg);
+}
+
+@keyframes floatBalloon{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    100%{
+        transform:translateY(-130vh);
+    }
+
+}
+
+/*=========================================================
+                END
+=========================================================*/
+
+/*=========================================================
+   AESTHETIC BACKGROUND REFRESH — SOFT TWILIGHT PASTELS
+   Keeps the existing animations and page layout intact.
+=========================================================*/
+
+:root{
+    --pink:#ff8fbd;
+    --light-pink:#ffc0dc;
+    --dark-pink:#e96fa8;
+    --white:#fff9fd;
+    --glass:rgba(255,245,251,.11);
+    --glass-border:rgba(255,235,247,.24);
+    --shadow:0 18px 55px rgba(14,8,30,.28);
+}
+
+body{
+    background:#211d32;
+    color:#fff9fd;
+}
+
+#gradient-bg{
+    background:
+        linear-gradient(125deg,
+            #29243d 0%,
+            #44304d 28%,
+            #65415e 52%,
+            #41415f 76%,
+            #292d49 100%);
+    background-size:350% 350%;
+    animation:gradientMove 26s ease-in-out infinite;
+    isolation:isolate;
+}
+
+/* Soft pastel light blooms add depth without making text hard to read. */
+#gradient-bg::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(255,151,195,.25), transparent 34%),
+        radial-gradient(ellipse at 86% 16%, rgba(177,164,255,.22), transparent 32%),
+        radial-gradient(ellipse at 72% 82%, rgba(255,190,169,.16), transparent 34%),
+        radial-gradient(ellipse at 18% 88%, rgba(151,177,255,.15), transparent 36%);
+    animation:softGlowDrift 22s ease-in-out infinite alternate;
+}
+
+#gradient-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.12;
+    background-image:
+        radial-gradient(rgba(255,255,255,.55) .65px, transparent .8px);
+    background-size:7px 7px;
+    mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+@keyframes softGlowDrift{
+    from{ transform:scale(1) translate3d(-1%,0,0); opacity:.75; }
+    to{ transform:scale(1.08) translate3d(1%,1%,0); opacity:1; }
+}
+
+#lightOverlay{
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,220,240,.10), transparent 58%),
+        radial-gradient(ellipse at 50% 100%, rgba(183,177,255,.08), transparent 58%);
+    mix-blend-mode:screen;
+}
+
+#cursor-glow{
+    background:radial-gradient(circle,
+        rgba(255,190,220,.20),
+        rgba(190,180,255,.08) 42%,
+        transparent 72%);
+}
+
+.glass-card{
+    background:linear-gradient(135deg,
+        rgba(255,248,252,.14),
+        rgba(255,255,255,.07));
+    border:1px solid rgba(255,238,248,.26);
+    box-shadow:0 22px 60px rgba(12,7,27,.30),
+               inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(22px) saturate(125%);
+    -webkit-backdrop-filter:blur(22px) saturate(125%);
+}
+
+.glass-card h2{
+    color:#ffe1f0;
+}
+
+.moon{
+    width:92px;
+    height:92px;
+    top:7%;
+    right:8%;
+    background:#fff1e8;
+    box-shadow:
+        0 0 24px rgba(255,226,220,.55),
+        0 0 65px rgba(255,184,218,.28),
+        0 0 115px rgba(190,177,255,.16);
+}
+
+.star{
+    background:#fff4fa;
+    box-shadow:0 0 7px rgba(255,224,241,.75);
+}
+
+.shooting-star{
+    background:linear-gradient(to right, rgba(255,232,246,.95), transparent);
+    filter:drop-shadow(0 0 5px rgba(255,190,220,.65));
+}
+
+@media(max-width:600px){
+    .moon{
+        width:62px;
+        height:62px;
+        top:5%;
+        right:7%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    #gradient-bg,
+    #gradient-bg::before{
+        animation:none;
+    }
+}
+
+
+/*=========================================================
+             WHY YOU'RE SPECIAL SECTION
+=========================================================*/
+
+.special-intro{
+    width:min(90%,720px);
+    margin: -28px auto 38px;
+    text-align:center;
+    color:rgba(255,255,255,.92);
+    font-size:1.05rem;
+    line-height:1.8;
+    text-shadow:0 2px 12px rgba(80,35,80,.18);
+}
+
+.special-list .timeline-item{
+    padding:24px 26px;
+    text-align:left;
+    background:rgba(255,255,255,.20);
+    border:1px solid rgba(255,255,255,.38);
+    box-shadow:0 12px 32px rgba(72,35,83,.16);
+    transition:transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.special-list .timeline-item:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,.28);
+    box-shadow:0 16px 38px rgba(72,35,83,.22);
+}
+
+.special-list .timeline-item h2{
+    margin:0 0 9px;
+    color:#fff8fc;
+    font-size:1.18rem;
+    line-height:1.4;
+}
+
+.special-list .timeline-item p{
+    margin:0;
+    color:rgba(255,255,255,.94);
+    font-size:.96rem;
+    line-height:1.75;
+}
+
+@media(max-width:600px){
+    .special-intro{
+        margin:-18px auto 28px;
+        font-size:.95rem;
+    }
+    .special-list .timeline-item{
+        padding:19px 20px;
+    }
+    .special-list .timeline-item h2{
+        font-size:1.05rem;
+    }
+    .special-list .timeline-item p{
+        font-size:.9rem;
+    }
+}
+
+/* ========================================================
+   PREMIUM VINTAGE SCRAPBOOK THEME — DEC 2026
+   ======================================================== */
+:root{--wine:#3b0718;--wine2:#5b1027;--cream:#f5e6c9;--gold:#d7ad68;--rose:#9b3549;--ink:#35131a}
+html,body{background:#260611;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+#gradient-bg{background:radial-gradient(ellipse at 50% 35%,#681a32 0%,#3c0a1c 55%,#21040e 100%);background-size:cover}
+#gradient-bg:before{content:"";position:absolute;inset:0;opacity:.2;background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,220,170,.035) 4px),repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,220,170,.025) 6px);pointer-events:none}
+section{z-index:1;padding:clamp(16px,3vw,42px)}
+.glass-card,.letter-card,.final-card,.timeline-item{background:linear-gradient(145deg,rgba(255,245,222,.96),rgba(232,210,174,.96));color:var(--ink);border:1px solid rgba(224,184,111,.9);border-radius:5px;box-shadow:0 18px 55px rgba(0,0,0,.42),inset 0 0 0 7px rgba(132,75,47,.08);}
+.glass-card h1,.glass-card h2,.letter-card h1,.gallery-title,.timeline-title,.final-card h1,.final-card h2{color:#6b1830!important;text-shadow:none;font-family:Georgia,serif}
+.glass-card p,.letter-card p,.final-card p{color:#4b2630!important}
+button,.scrapbook-button{background:linear-gradient(135deg,#8a233c,#4a0d20)!important;color:#fff0d4!important;border:1px solid #d8b16f!important;border-radius:3px!important;box-shadow:0 7px 20px rgba(24,0,8,.28)!important;letter-spacing:.03em;transition:transform .25s,filter .25s}
+button:hover,.scrapbook-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+input{background:#fff8e9!important;color:#421522!important;border:1px solid #bd9861!important}
+.gallery img{border:9px solid #f4e8d2!important;border-bottom-width:24px!important;box-shadow:0 12px 25px #17030b!important;transform:rotate(-1deg)}
+.gallery img:nth-child(even){transform:rotate(1.5deg)}
+.timeline-item{border-left:4px solid #9b3549!important}
+#musicBtn{background:#4b0d20!important;border:1px solid var(--gold)!important}
+
+/* Cake-cutting scrapbook scene */
+#cakeSection{align-items:center}
+.scrapbook-shell{position:relative;width:min(1180px,100%);min-height:700px;padding:32px clamp(18px,4vw,58px) 38px;background:linear-gradient(135deg,rgba(87,15,36,.97),rgba(45,5,18,.98));border:1px solid #c59a5b;box-shadow:0 24px 80px rgba(0,0,0,.5),inset 0 0 0 8px rgba(221,183,119,.12);overflow:hidden}
+.scrapbook-shell:before{content:"";position:absolute;inset:12px;border:1px solid rgba(220,181,111,.45);pointer-events:none}
+.cake-heading{text-align:center;position:relative;z-index:2;margin:0 auto 12px;max-width:760px}
+.cake-heading .eyebrow{color:#d6b77f;text-transform:uppercase;letter-spacing:.22em;font:11px Arial,sans-serif}
+.cake-heading h1{font-family:'Great Vibes',cursive;font-size:clamp(42px,6vw,70px);font-weight:400;color:#f0d29b;margin:0 0 8px;text-shadow:0 3px 15px #16030a}
+.cake-heading p{color:#f6e6c9;font-size:clamp(14px,1.6vw,18px);line-height:1.55}
+.cake-stage{position:relative;width:min(900px,100%);margin:8px auto 0;touch-action:none}
+.cake-art{display:block;width:100%;height:auto;border:1px solid rgba(213,174,109,.55);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+.cake-knife{position:absolute;left:76%;top:50%;z-index:5;transform:translate(-50%,-50%) rotate(-25deg);font-size:clamp(30px,4vw,48px);padding:8px 10px!important;touch-action:none;cursor:grab;background:rgba(255,240,210,.94)!important;color:#461020!important;border-radius:50px!important;box-shadow:0 5px 18px #16030a!important}
+.cake-knife span{display:block;font:10px Arial,sans-serif;white-space:nowrap;color:#5a172b}
+.cake-knife.is-dragging{cursor:grabbing;transform:translate(-50%,-50%) rotate(-8deg) scale(1.12)}
+.cut-hint{position:absolute;right:4%;bottom:14%;color:#ffe2ad;font:italic 18px 'Great Vibes',cursive;pointer-events:none}
+.cake-cut-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cake-cut-line{position:absolute;height:5px;background:linear-gradient(90deg,#fff0c9,#9e283f,#fff0c9);border-radius:10px;transform-origin:left center;box-shadow:0 0 10px #f4d49b;animation:cutReveal .5s ease-out both}
+@keyframes cutReveal{from{width:0;opacity:.2}to{opacity:1}}
+.cake-status{text-align:center;color:#f0d29b;font:italic 24px 'Great Vibes',cursive;margin:14px 0 8px}
+#cakeContinue{display:block;margin:12px auto 0;padding:13px 25px!important}
+.paper-note{position:absolute;z-index:3;top:26px;left:24px;background:#e9d5b1;color:#401523;padding:12px 18px;transform:rotate(-7deg);font:italic 25px 'Great Vibes',cursive;box-shadow:0 5px 15px #1c030b}
+.paper-note span{color:#8c2037}
+.steps-paper{position:absolute;right:25px;bottom:68px;width:190px;padding:15px;background:#ead7b7;color:#38131d;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.35);z-index:3}
+.steps-paper h2{font:italic 25px 'Great Vibes',cursive;text-align:center;margin:0 0 8px;color:#64172d}
+.steps-paper p{font:italic 13px Georgia;line-height:1.4;margin:9px 0}
+.steps-paper b{display:inline-grid;place-items:center;background:#68172d;color:#fff0d4;border-radius:50%;width:22px;height:22px;margin-right:5px}
+.polaroid-caption{position:absolute;bottom:18px;left:28px;color:#efd7ad;font:italic 17px 'Great Vibes',cursive;transform:rotate(-4deg)}
+.cake-sliced .cake-art{filter:saturate(1.08) brightness(1.04)}
+@media(max-width:760px){.scrapbook-shell{padding:24px 12px 35px;min-height:0}.paper-note{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 10px;font-size:20px}.steps-paper{position:relative;right:auto;bottom:auto;width:auto;max-width:330px;margin:12px auto;transform:rotate(0)}.cake-heading h1{font-size:45px}.cake-heading p br{display:none}.polaroid-caption{position:relative;display:block;left:auto;bottom:auto;text-align:center;margin-top:14px}.cake-stage{margin-top:12px}.cut-hint{font-size:14px;bottom:5%}}
+
+
+/* ========================================================
+   REFINED SCRAPBOOK FINISH — consistent across all 9 pages
+   ======================================================== */
+:root{
+  --wine:#3b0718;--wine-deep:#21040e;--wine-mid:#64172d;
+  --paper:#f3e6cc;--paper-light:#fff6e5;--paper-shadow:#d7c09a;
+  --gold:#d6b477;--gold-soft:#ead4a8;--ink:#3d1721;--muted-ink:#76505a;
+  --script:'Great Vibes',cursive;--display:'Playfair Display',Georgia,serif;
+  --body:'Cormorant Garamond',Georgia,serif;
+}
+body.vintage-scrapbook-theme{font-family:var(--body);background:var(--wine-deep);color:var(--paper)}
+#gradient-bg{background:radial-gradient(ellipse at 50% 42%,#70233a 0%,#4a1025 46%,#21040e 100%);}
+#gradient-bg:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+section{isolation:isolate}
+.glass-card,.letter-card,.final-card,.timeline-item,.password-card{position:relative;background:linear-gradient(135deg,rgba(255,248,232,.98),rgba(232,213,181,.98));color:var(--ink);border:1px solid var(--gold);border-radius:3px;box-shadow:0 22px 65px rgba(12,0,5,.48),inset 0 0 0 7px rgba(138,91,54,.07)}
+.glass-card:before,.letter-card:before,.final-card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(164,119,69,.34);pointer-events:none}
+.glass-card h1,.glass-card h2,.letter-card h1,.gallery-title,.timeline-title,.final-card h1,.final-card h2{font-family:var(--display);color:#65172e!important;letter-spacing:.015em;text-shadow:none}
+.glass-card p,.letter-card p,.final-card p,.timeline-item p{font-family:var(--body);color:#4d2932!important;font-size:1.22rem;line-height:1.55}
+.glass-card h1{font-size:clamp(2.8rem,6vw,5.2rem)}
+.glass-card h2{font-size:clamp(2rem,4vw,3.4rem)}
+button,.scrapbook-button{font-family:var(--display);font-size:1rem;letter-spacing:.06em;background:linear-gradient(135deg,#84253d,#4a0d20)!important;color:#fff1d8!important;border:1px solid var(--gold)!important;border-radius:2px!important;box-shadow:0 8px 22px rgba(28,0,10,.3)!important}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+input{font-family:var(--body);font-size:1.1rem;background:var(--paper-light)!important;color:var(--ink)!important;border:1px solid #b78c59!important;border-radius:2px!important}
+#musicBtn{background:#4b0d20!important;color:#f7e4c0!important;border:1px solid var(--gold)!important}
+#loader{background:radial-gradient(circle,#6b1b34,#25040f)}
+#loader h1{font-family:var(--script);font-weight:400;color:#f0d5a2}
+#loader p{font-family:var(--body);color:var(--paper)}
+#passwordSection .glass-card,#welcome .glass-card{max-width:760px;padding:clamp(32px,5vw,68px)}
+#gallerySection img,.gallery img{background:var(--paper-light);border:9px solid var(--paper-light)!important;border-bottom-width:26px!important;box-shadow:0 14px 32px rgba(13,0,6,.5)!important}
+#timelineSection .timeline-item{border-left:4px solid #9b3549!important}
+#giftSection,#envelopeSection,#letterSection,#gallerySection,#timelineSection,#finalSection{color:var(--paper)}
+#letterSection .letter-card{padding:clamp(28px,5vw,58px)}
+#finalSection .final-card{padding:clamp(28px,5vw,58px)}
+.scrapbook-shell{background:linear-gradient(135deg,rgba(87,15,36,.98),rgba(36,4,15,.99));}
+@media(max-width:600px){section{padding:18px}.glass-card p,.letter-card p,.final-card p{font-size:1.08rem}.glass-card,.letter-card,.final-card{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ========================================================
+   USER-SELECTED WELCOME SCRAPBOOK + REFINED INTERACTIONS
+   ======================================================== */
+#welcome{
+  min-height:100svh;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(18px,3vw,38px);
+  background-color:#2a0712;
+  background-image:linear-gradient(180deg,rgba(28,3,12,.08),rgba(28,3,12,.22)),url("assets/sakshi-welcome.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+#welcome .glass-card{
+  width:min(680px,76vw);
+  max-width:680px;
+  margin-top:clamp(28px,7vh,76px);
+  padding:clamp(18px,2.8vw,34px) clamp(22px,4vw,48px);
+  background:linear-gradient(135deg,rgba(57,7,24,.91),rgba(38,4,15,.88));
+  border:1px solid rgba(224,190,133,.82);
+  box-shadow:0 18px 50px rgba(13,0,5,.34),inset 0 0 0 5px rgba(221,183,119,.10);
+  backdrop-filter:blur(3px);
+}
+#welcome .glass-card:before{inset:7px;border-color:rgba(224,190,133,.30)}
+#welcome .glass-card h1{font-family:var(--script);font-size:clamp(2.7rem,5vw,4.6rem);color:#f6dfb6!important;margin-bottom:2px}
+#welcome .glass-card h2{font-family:var(--display);font-size:clamp(1.35rem,2.5vw,2rem);color:#e9c98f!important;margin-bottom:12px}
+#welcome .glass-card p{max-width:570px;margin:0 auto 18px;color:#fff0d8!important;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.45}
+#welcome #startBtn{padding:12px 28px!important}
+#loader .loader-content h1{margin-top:0}
+
+/* Cake scene: clean artwork, with a separate knife that really moves. */
+.cake-stage{width:min(1040px,100%);max-width:1040px;border:1px solid rgba(213,174,109,.55);box-shadow:0 15px 40px rgba(0,0,0,.4);overflow:hidden}
+.cake-art{border:0;box-shadow:none;width:100%;display:block}
+.cake-knife{
+  position:absolute;left:79%;top:49%;z-index:8;width:108px;height:46px;
+  padding:0!important;margin:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,239,207,.94)!important;border:1px solid #c49a60!important;
+  border-radius:30px!important;box-shadow:0 7px 20px rgba(20,0,8,.45)!important;
+  transform:translate(-50%,-50%) rotate(-34deg);touch-action:none;cursor:grab;
+}
+.knife-blade{position:absolute;left:8px;top:10px;width:65px;height:20px;
+  background:linear-gradient(180deg,#fffdf3 0%,#d6d5d0 48%,#85878a 100%);
+  clip-path:polygon(0 0,100% 50%,0 100%,13% 50%);border:1px solid #777;filter:drop-shadow(0 2px 2px #4a2b25)}
+.knife-handle{position:absolute;right:5px;top:12px;width:35px;height:17px;border-radius:4px 10px 10px 4px;
+  background:linear-gradient(90deg,#4b1721,#9c4b39,#4b1721);border:1px solid #d0a56b;box-shadow:inset 0 0 0 2px rgba(255,220,170,.12)}
+.knife-label{position:absolute;top:48px;left:50%;transform:translateX(-50%);font:11px Georgia,serif;color:#f8e4bd;white-space:nowrap;text-shadow:0 2px 5px #24030c}
+.cake-knife.is-dragging{cursor:grabbing;transform:translate(-50%,-50%) rotate(-16deg) scale(1.12);filter:drop-shadow(0 0 10px rgba(255,220,155,.8))}
+.cake-cut-line{height:7px;background:linear-gradient(90deg,#fff8dc,#b83b4d,#fff1c6);box-shadow:0 0 13px #ffe0a0,0 0 25px rgba(255,220,150,.6);z-index:6}
+.cake-sliced .cake-art{animation:cakeCelebrate .75s ease both;filter:saturate(1.12) brightness(1.08)}
+@keyframes cakeCelebrate{0%{transform:scale(1)}35%{transform:scale(1.018) rotate(-.35deg)}70%{transform:scale(1.01) rotate(.35deg)}100%{transform:scale(1)}}
+@media(max-width:760px){
+  #welcome{background-position:center;background-size:cover;padding:14px;align-items:flex-start}
+  #welcome .glass-card{width:min(94%,560px);margin-top:20px;padding:18px 20px}
+  #welcome .glass-card p{font-size:.98rem;line-height:1.38;margin-bottom:13px}
+  .cake-knife{width:86px;height:39px;left:82%;top:50%}
+  .knife-blade{width:50px;height:17px;top:9px}
+  .knife-handle{width:29px;height:15px;top:10px}
+  .knife-label{top:42px}
+}
+@media(max-width:420px){#welcome{background-position:center;background-size:auto 100%;}#welcome .glass-card{margin-top:12px}}
+
+/* ========================================================
+   WELCOME PHOTO FRAMES + FINAL MEMORY FRAMES
+   ======================================================== */
+#welcome{position:relative;isolation:isolate;background-size:100% 100%;}
+#welcome .glass-card{position:relative;z-index:4;width:min(610px,68vw);margin-top:clamp(16px,3vh,34px);padding:clamp(14px,2vw,24px) clamp(18px,3vw,34px);}
+#welcome .glass-card h1{font-size:clamp(2.2rem,4.2vw,3.7rem)}
+#welcome .glass-card p{font-size:clamp(.92rem,1.25vw,1.08rem);line-height:1.35;margin-bottom:12px}
+.welcome-photo-frame{position:absolute;z-index:3;width:clamp(110px,24vw,300px);height:clamp(115px,24vh,250px);padding:clamp(6px,.9vw,12px) clamp(6px,.9vw,12px) clamp(18px,3vh,34px);background:#f7f0df;border:1px solid #cbb991;box-shadow:0 8px 20px rgba(0,0,0,.38);overflow:hidden;}
+.welcome-photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:1px solid rgba(88,55,35,.22)}
+.welcome-photo-frame span{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:#76543c;font:italic clamp(9px,1vw,13px) Georgia,serif}
+.welcome-photo-one{left:8.3%;top:42%;transform:rotate(-8deg)}
+.welcome-photo-two{right:8.2%;top:44%;transform:rotate(8deg)}
+#finalSection{position:relative;isolation:isolate;background-color:#3a0718;background-image:linear-gradient(rgba(38,3,14,.42),rgba(38,3,14,.56)),url("assets/final-surprise-concept.png");background-position:center;background-size:cover;background-repeat:no-repeat;}
+#finalSection .final-card{width:min(900px,94vw);max-width:900px;background:linear-gradient(145deg,rgba(62,7,26,.94),rgba(34,3,15,.93));border:1px solid #d8b579;color:#f8e8ca;}
+#finalSection .final-card h1,#finalSection .final-card h2{color:#f5d9a6!important}
+#finalSection .final-card p{color:#fff0d6!important}
+.final-photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,22px);width:min(650px,100%);margin:20px auto 24px;align-items:start}
+.final-polaroid{position:relative;min-width:0;aspect-ratio:4/5;padding:8px 8px 27px;background:#f7f0df;border:1px solid #d6c49f;box-shadow:0 7px 20px rgba(0,0,0,.38);transform:rotate(-2deg)}
+.final-polaroid:nth-child(2){transform:rotate(2deg) translateY(-7px)}
+.final-polaroid:nth-child(3){transform:rotate(-1deg)}
+.final-polaroid img{width:100%;height:100%;display:block;object-fit:cover;border:1px solid rgba(75,43,27,.2)}
+.final-polaroid span{position:absolute;bottom:5px;left:3px;right:3px;text-align:center;color:#76543c;font:italic 12px Georgia,serif}
+#finalSection .final-card .final-photo-row+button{position:relative;z-index:2}
+@media(max-width:760px){
+  #welcome{background-size:cover;background-position:center center}
+  #welcome .glass-card{width:min(94%,540px);margin-top:10px;padding:14px 16px}
+  .welcome-photo-frame{width:37vw;height:19vh;padding:5px 5px 17px}
+  .welcome-photo-one{left:5%;top:57%}
+  .welcome-photo-two{right:5%;top:59%}
+  #finalSection{background-position:center;background-size:cover}
+  #finalSection .final-card{padding:24px 16px}
+  .final-photo-row{gap:8px;margin:14px auto 18px}
+  .final-polaroid{padding:5px 5px 20px}
+  .final-polaroid span{font-size:9px}
+}
+
+
+/* ========================================================
+   FINAL CUSTOM UPDATES:
+   1. Welcome Page (1st pic: assets/welcome-bg.jpg)
+   2. Cake Cutting Page (3rd pic: assets/cake-bg.jpg + 1st & 2nd pics)
+   3. Final Surprise Page (2nd pic: assets/final-bg.jpg + 3rd, 4th, 5th pics)
+   ======================================================== */
+
+/* --- 1. WELCOME PAGE --- */
+#welcome {
+  background-image: radial-gradient(ellipse at 50% 42%, #70233a 0%, #4a1025 46%, #21040e 100%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.welcome-scrapbook-card {
+  position: relative;
+  width: min(460px, 92vw);
+  aspect-ratio: 576 / 1024;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(216, 177, 111, 0.75);
+}
+
+.welcome-scrapbook-card .welcome-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.welcome-overlay-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22% 13% 28%;
+}
+
+.welcome-overlay-content h1 {
+  font-family: var(--script), 'Great Vibes', cursive !important;
+  font-size: clamp(2.5rem, 6vw, 3.6rem) !important;
+  color: #5b1027 !important;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.welcome-overlay-content h2 {
+  font-family: var(--display), 'Playfair Display', serif !important;
+  font-size: clamp(1.35rem, 3vw, 1.85rem) !important;
+  color: #7d1d3a !important;
+  margin-bottom: 14px;
+}
+
+.welcome-overlay-content p {
+  font-family: var(--body), 'Cormorant Garamond', serif !important;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem) !important;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #35131a !important;
+  margin-bottom: 22px;
+}
+
+.welcome-overlay-content #startBtn {
+  padding: 13px 30px !important;
+  font-size: 1rem !important;
+  border-radius: 50px !important;
+  box-shadow: 0 10px 25px rgba(59, 7, 24, 0.35) !important;
+}
+
+/* --- 2. CAKE CUTTING PAGE (3RD PIC + 1ST & 2ND PICS) --- */
+#cakeSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+}
+
+.cake-scrapbook-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, 95vw);
+  z-index: 2;
+}
+
+.cake-scrapbook-board {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 960 / 1024;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(216, 177, 111, 0.85) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58) !important;
+  margin: 0 !important;
+  touch-action: none;
+}
+
+.cake-scrapbook-board .cake-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1st & 2nd Pic Blank Polaroid Frames on Cake Page */
+.cake-frame-slot {
+  position: absolute;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(250, 246, 240, 0.92);
+  border-radius: 2px;
+  z-index: 4;
+  transition: box-shadow 0.25s ease;
+}
+
+.cake-frame-slot:hover {
+  box-shadow: inset 0 0 0 2px #9b3549, 0 0 14px rgba(215, 173, 104, 0.75);
+}
+
+.cake-frame-slot input[type="file"] {
+  display: none !important;
+}
+
+.cake-frame-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+}
+
+.cake-frame-slot .frame-placeholder {
+  position: relative;
+  z-index: 1;
+  color: #5b1027;
+  font-family: var(--body), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(10px, 2vw, 13px);
+  line-height: 1.25;
+  padding: 4px;
+  pointer-events: none;
+}
+
+.cake-frame-slot.has-photo .frame-placeholder {
+  display: none;
+}
+
+/* Left Polaroid Frame (1st Pic) */
+.cake-frame-1 {
+  left: 11.4%;
+  top: 29.8%;
+  width: 21.6%;
+  height: 20.4%;
+  transform: rotate(-13.2deg);
+}
+
+/* Right Polaroid Frame (2nd Pic) */
+.cake-frame-2 {
+  left: 69.8%;
+  top: 34.1%;
+  width: 21.8%;
+  height: 20.6%;
+  transform: rotate(10.5deg);
+}
+
+/* Cake Tap Zone & Knife */
+.cake-hit-zone {
+  position: absolute;
+  left: 26%;
+  top: 67%;
+  width: 46%;
+  height: 30%;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.cake-scrapbook-board .cake-knife {
+  position: absolute;
+  left: 72%;
+  top: 76%;
+  z-index: 8;
+  width: 96px;
+  height: 40px;
+  transform: translate(-50%, -50%) rotate(-32deg);
+}
+
+.cake-scrapbook-board .cake-knife.knife-cutting {
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.06);
+  transition: left 0.35s ease, top 0.35s ease, transform 0.35s ease;
+}
+
+/* Continue > button aligned over the artwork's Continue > pill */
+.cake-continue-overlay {
+  position: absolute;
+  left: 50%;
+  top: 64.5%;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  padding: 8px 26px !important;
+  border-radius: 50px !important;
+  background: linear-gradient(135deg, #641428, #3d0816) !important;
+  color: #fff3dc !important;
+  border: 1.5px solid #e5c384 !important;
+  font-family: var(--display), Georgia, serif !important;
+  font-size: clamp(13px, 2.3vw, 16px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+  animation: pulseContinue 1.4s infinite;
+}
+
+@keyframes pulseContinue {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* --- 3. FINAL SURPRISE LAST PAGE (2ND PIC + 3RD, 4TH, 5TH PICS) --- */
+#finalSection {
+  background-image: radial-gradient(ellipse at 50% 42%, #70233a 0%, #4a1025 46%, #21040e 100%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.final-scrapbook-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(500px, 94vw);
+  z-index: 2;
+}
+
+.final-scrapbook-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 576 / 1024;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 0 2px rgba(216, 177, 111, 0.8);
+}
+
+.final-scrapbook-board .final-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blank-frame-slot {
+  position: absolute;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(15, 15, 20, 0.88);
+  transition: box-shadow 0.25s ease;
+  z-index: 3;
+}
+
+.blank-frame-slot:hover {
+  box-shadow: inset 0 0 0 2px #ff8fbd, 0 0 16px rgba(255, 143, 189, 0.65);
+}
+
+.blank-frame-slot input[type="file"] {
+  display: none !important;
+}
+
+.blank-frame-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+}
+
+.blank-frame-slot .frame-placeholder {
+  position: relative;
+  z-index: 1;
+  color: #ffe6f0;
+  font-family: var(--body), Georgia, serif;
+  font-size: clamp(11px, 2.2vw, 14px);
+  line-height: 1.3;
+  padding: 6px;
+  pointer-events: none;
+}
+
+.blank-frame-slot.has-photo .frame-placeholder {
+  display: none;
+}
+
+/* 3rd Pic: Top-Right Blank Frame */
+.frame-slot-3 {
+  left: 56.25%;
+  top: 24.02%;
+  width: 34.90%;
+  height: 21.29%;
+}
+
+/* 4th Pic: Middle-Left Blank Frame */
+.frame-slot-4 {
+  left: 10.59%;
+  top: 52.64%;
+  width: 34.90%;
+  height: 21.29%;
+}
+
+/* 5th Pic: Bottom-Right Blank Frame */
+.frame-slot-5 {
+  left: 57.29%;
+  top: 66.50%;
+  width: 35.42%;
+  height: 21.49%;
+}
+
+.final-caption-bar {
+  width: 100%;
+  padding: 16px 20px;
+  background: linear-gradient(145deg, rgba(62, 7, 26, 0.94), rgba(34, 3, 15, 0.94));
+  border: 1px solid #d8b579;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+
+.final-caption-bar p {
+  color: #fff0d6 !important;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.final-caption-bar #replayBtn {
+  padding: 12px 32px !important;
+  border-radius: 50px !important;
+}
+
+
+/* ========================================================
+   MEMORIES PAGE (4TH PIC: assets/memories-bg.jpg + 15 BLANK FRAMES)
+   ======================================================== */
+#gallerySection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.memories-scrapbook-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, 95vw);
+  z-index: 2;
+}
+
+.memories-scrapbook-wrapper .gallery-title {
+  font-family: var(--script), 'Great Vibes', cursive !important;
+  font-size: clamp(2.6rem, 5.5vw, 3.8rem) !important;
+  color: #f6dfb6 !important;
+  margin-bottom: 2px !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.memories-scrapbook-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 723 / 1024;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(216, 177, 111, 0.85);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+}
+
+.memories-scrapbook-board .memories-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mem-frame-slot {
+  position: absolute;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(12, 10, 10, 0.86);
+  z-index: 3;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.mem-frame-slot:hover {
+  box-shadow: inset 0 0 0 2px #f6dfb6, 0 0 14px rgba(246, 223, 182, 0.75);
+  z-index: 5;
+}
+
+.mem-frame-slot input[type="file"] {
+  display: none !important;
+}
+
+.mem-frame-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+  border: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.mem-frame-slot .frame-placeholder {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 236, 208, 0.82);
+  font-family: var(--body), Georgia, serif;
+  font-size: clamp(9px, 1.8vw, 13px);
+  font-weight: 600;
+  padding: 2px;
+  pointer-events: none;
+}
+
+.mem-frame-slot.has-photo .frame-placeholder {
+  display: none;
+}
+
+.memories-hint {
+  color: #f0d29b;
+  font-family: var(--body), Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.memories-scrapbook-wrapper #nextTimeline {
+  margin-top: 4px !important;
+  padding: 14px 38px !important;
+  border-radius: 50px !important;
+}
+
+.mem-slot-1 {
+  left: 15.21%;
+  top: 22.56%;
+  width: 13.14%;
+  height: 9.28%;
+}
+.mem-slot-2 {
+  left: 29.88%;
+  top: 22.56%;
+  width: 13.00%;
+  height: 9.28%;
+}
+.mem-slot-3 {
+  left: 58.78%;
+  top: 24.22%;
+  width: 24.48%;
+  height: 17.38%;
+}
+.mem-slot-4 {
+  left: 85.89%;
+  top: 31.54%;
+  width: 13.28%;
+  height: 9.47%;
+}
+.mem-slot-5 {
+  left: 1.80%;
+  top: 32.81%;
+  width: 12.31%;
+  height: 8.79%;
+}
+.mem-slot-6 {
+  left: 15.21%;
+  top: 32.81%;
+  width: 26.28%;
+  height: 18.55%;
+}
+.mem-slot-7 {
+  left: 42.88%;
+  top: 32.91%;
+  width: 13.28%;
+  height: 9.57%;
+}
+.mem-slot-8 {
+  left: 1.52%;
+  top: 42.48%;
+  width: 12.59%;
+  height: 8.89%;
+}
+.mem-slot-9 {
+  left: 85.62%;
+  top: 42.58%;
+  width: 13.28%;
+  height: 9.47%;
+}
+.mem-slot-10 {
+  left: 42.88%;
+  top: 42.87%;
+  width: 13.28%;
+  height: 9.47%;
+}
+.mem-slot-11 {
+  left: 57.95%;
+  top: 42.87%;
+  width: 26.28%;
+  height: 18.55%;
+}
+.mem-slot-12 {
+  left: 13.00%;
+  top: 52.15%;
+  width: 15.35%;
+  height: 10.84%;
+}
+.mem-slot-13 {
+  left: 29.74%;
+  top: 53.03%;
+  width: 26.28%;
+  height: 18.65%;
+}
+.mem-slot-14 {
+  left: 57.26%;
+  top: 62.21%;
+  width: 14.52%;
+  height: 10.25%;
+}
+.mem-slot-15 {
+  left: 42.19%;
+  top: 73.05%;
+  width: 14.66%;
+  height: 10.35%;
+}
+
+
+/* ========================================================
+   CAKE CUTTING INSTRUCTIONS & MOVABLE KNIFE POLISH
+   ======================================================== */
+.cake-howto-banner {
+  width: 100%;
+  background: linear-gradient(145deg, rgba(255, 246, 229, 0.96), rgba(235, 214, 179, 0.96));
+  border: 1.5px solid #d7ad68;
+  border-radius: 12px;
+  padding: 12px 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.cake-howto-banner .howto-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #7d1d3a, #4a0d20);
+  color: #fff2d8;
+  border: 1px solid #d7ad68;
+  border-radius: 50px;
+  padding: 3px 14px;
+  font-family: var(--display), Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.cake-howto-banner p {
+  color: #3d1721 !important;
+  font-family: var(--body), Georgia, serif;
+  font-size: clamp(0.98rem, 2vw, 1.12rem);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cake-hit-zone {
+  cursor: default !important;
+  border-radius: 50%;
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.cake-hit-zone.is-target-active {
+  background: radial-gradient(circle, rgba(255, 232, 175, 0.22) 0%, transparent 72%);
+  box-shadow: 0 0 22px rgba(255, 224, 155, 0.45);
+}
+
+.cake-scrapbook-board .cake-knife {
+  cursor: grab !important;
+  touch-action: none;
+  user-select: none;
+}
+
+.cake-scrapbook-board .cake-knife.is-dragging {
+  cursor: grabbing !important;
+  transform: translate(-50%, -50%) rotate(-18deg) scale(1.12) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 224, 155, 0.85) !important;
+}
+
+.cake-slice-wedge {
+  position: absolute;
+  left: 44%;
+  top: 74%;
+  width: 14%;
+  height: 14%;
+  background: linear-gradient(135deg, rgba(255, 248, 220, 0.55), rgba(184, 59, 77, 0.35));
+  clip-path: polygon(0 35%, 100% 0, 82% 100%);
+  animation: slicePop 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes slicePop {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.85); }
+  100% { opacity: 1; transform: translate(8px, 6px) scale(1); }
+}
+
+
+/* ========================================================
+   PHOTO FRAME UPLOADER BUTTON & MODAL
+   ======================================================== */
+#openPhotoManagerBtn {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  z-index: 1000;
+  padding: 12px 18px !important;
+  border-radius: 50px !important;
+  background: linear-gradient(135deg, #7d1d3a, #4a0d20) !important;
+  color: #fff2d8 !important;
+  border: 1.5px solid #d7ad68 !important;
+  font-family: var(--display), Georgia, serif !important;
+  font-size: 0.92rem !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+#photoManagerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  background: rgba(18, 2, 8, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.photo-manager-card {
+  width: min(760px, 96vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(145deg, #fff6e5, #e6cfa6);
+  color: #3d1721;
+  border: 2px solid #d7ad68;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.pm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pm-header h2 {
+  font-family: var(--display), Georgia, serif;
+  color: #5b1027 !important;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+#closePhotoManagerBtn {
+  padding: 6px 12px !important;
+  border-radius: 50px !important;
+}
+
+.pm-subtitle {
+  font-family: var(--body), Georgia, serif;
+  font-size: 1.05rem;
+  color: #4b2630 !important;
+  margin-bottom: 16px;
+}
+
+.pm-section {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(183, 140, 89, 0.55);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.pm-section h3 {
+  font-family: var(--display), Georgia, serif;
+  color: #6b1830;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.pm-grid-5 {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+
+.pm-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff9ee;
+  border: 1px dashed #9b3549;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-family: var(--body), Georgia, serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #4a0d20;
+}
+
+.pm-item.is-uploaded {
+  border-style: solid;
+  border-color: #2e7d32;
+  background: #eef9f0;
+}
+
+.pm-item input[type="file"] {
+  font-size: 0.78rem;
+  width: 100%;
+}
+
+.pm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pm-footer button {
+  padding: 10px 22px !important;
+  border-radius: 50px !important;
+}
+
+
+/* ========================================================
+   TOP-RIGHT MUSIC UPLOAD & PLAY CONTROLS
+   ======================================================== */
+.music-control-group {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-control-group #musicBtn {
+  position: static !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+}
+
+#uploadMusicBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #7d1d3a, #4a0d20);
+  color: #fff2d8;
+  border: 1.5px solid #d7ad68;
+  font-family: var(--display), Georgia, serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+#uploadMusicBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+#uploadMusicBtn input[type="file"] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #openPhotoManagerBtn {
+    top: 14px;
+    left: 14px;
+    padding: 9px 13px !important;
+    font-size: 0.8rem !important;
+  }
+  .music-control-group {
+    top: 14px;
+    right: 14px;
+    gap: 6px;
+  }
+  #uploadMusicBtn {
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+  .music-control-group #musicBtn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+
+/* ========================================================
+   HIGH-CONTRAST FIX FOR "WHY YOU'RE SPECIAL" TIMELINE CARDS
+   ======================================================== */
+#timelineSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#timelineSection .timeline-title {
+  color: #f6dfb6 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+  margin-bottom: 18px;
+}
+
+#timelineSection .special-intro {
+  margin: 0 auto 38px !important;
+  color: #fff0d8 !important;
+  font-family: var(--body), Georgia, serif !important;
+  font-size: 1.2rem !important;
+}
+
+#timelineSection .special-list {
+  width: min(920px, 95vw);
+}
+
+#timelineSection .special-list .timeline-item {
+  background: linear-gradient(145deg, rgba(255, 248, 232, 0.98), rgba(235, 215, 182, 0.98)) !important;
+  border: 1.5px solid #d7ad68 !important;
+  border-left: 5px solid #8a233c !important;
+  box-shadow: 0 16px 42px rgba(12, 0, 5, 0.48), inset 0 0 0 6px rgba(138, 91, 54, 0.08) !important;
+  color: #35131a !important;
+}
+
+#timelineSection .special-list .timeline-item h2 {
+  color: #6b1830 !important;
+  font-family: var(--display), Georgia, serif !important;
+  font-size: 1.25rem !important;
+  margin-bottom: 10px !important;
+  text-shadow: none !important;
+}
+
+#timelineSection .special-list .timeline-item p {
+  color: #3b1822 !important;
+  font-family: var(--body), Georgia, serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+  opacity: 1 !important;
+}
