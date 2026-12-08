@@ -1,0 +1,17 @@
+PUT YOUR PHOTO FRAME IMAGES DIRECTLY INSIDE THIS `images/` FOLDER!
+
+The website automatically loads your photos from `images/` (supports .jpg, .jpeg, .png, or .webp):
+
+1. CAKE CUTTING PAGE (2 Frames):
+   - photo1.jpg   (Left Polaroid frame)
+   - photo2.jpg   (Right Polaroid frame)
+
+2. MEMORIES COLLAGE PAGE (15 Frames):
+   - memory1.jpg through memory15.jpg
+
+3. FINAL SURPRISE PAGE (3 Frames):
+   - photo3.jpg   (Top-Right Polaroid frame)
+   - photo4.jpg   (Middle-Left Polaroid frame)
+   - photo5.jpg   (Bottom-Right Polaroid frame)
+
+(Note: Subfolders `1_cake_frames/`, `2_memories_frames/`, and `3_final_frames/` are also supported as fallbacks, or you can upload directly in your browser using the "🖼️ Add Frame Photos" button!)

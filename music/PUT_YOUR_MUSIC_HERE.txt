@@ -1,0 +1,6 @@
+PUT YOUR BACKGROUND MUSIC DIRECTLY INSIDE THIS `music/` FOLDER!
+
+Name your audio file:
+  song.mp3   (also automatically supports song.m4a, song.wav, or song.ogg)
+
+Or open `index.html` in your browser and click the "🎶 Add Music" button in the top-right corner to pick any song from your device.

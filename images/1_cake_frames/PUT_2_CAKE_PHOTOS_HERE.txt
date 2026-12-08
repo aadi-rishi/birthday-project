@@ -1,0 +1,5 @@
+CAKE CUTTING PAGE — 2 PHOTO FRAMES
+Place your 2 photos in this folder (or directly in images/) with these exact names:
+1. photo1.jpg  -> Left Polaroid frame on the Cake Cutting page
+2. photo2.jpg  -> Right Polaroid frame on the Cake Cutting page
+(Supports .jpg, .jpeg, .png, or .webp — or just click the blank frame in your browser to upload directly!)

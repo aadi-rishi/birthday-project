@@ -1,0 +1,6 @@
+FINAL SURPRISE PAGE — 3 PHOTO FRAMES
+Place your 3 photos in this folder (or directly in images/) with these exact names:
+1. photo3.jpg  -> Top-Right Polaroid frame on the Final Surprise page
+2. photo4.jpg  -> Middle-Left Polaroid frame on the Final Surprise page
+3. photo5.jpg  -> Bottom-Right Polaroid frame on the Final Surprise page
+(You can also click any of the 3 blank frames on the Final Surprise page in your browser to upload directly!)

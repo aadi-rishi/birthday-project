@@ -1,0 +1,6 @@
+MEMORIES PAGE — 15 PHOTO FRAMES
+Place up to 15 photos in this folder (or directly in images/) named:
+memory1.jpg, memory2.jpg, memory3.jpg, memory4.jpg, memory5.jpg,
+memory6.jpg, memory7.jpg, memory8.jpg, memory9.jpg, memory10.jpg,
+memory11.jpg, memory12.jpg, memory13.jpg, memory14.jpg, memory15.jpg
+(You can also click any of the 15 blank frames on the Memories page in your browser to upload directly!)
